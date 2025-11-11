@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class RationalNumber {
+    private int numerator;
+    private int denominator;
+
+    // Constructor
+    public RationalNumber(int numerator, int denominator) {
+        this.numerator = numerator;
+        this.denominator = denominator;
+    }
+
+    // Recursive method to compute GCD using Euclid's algorithm
+    public int gcd(int a, int b) {
+        if (b == 0)
+            return a;
+        else
+            return gcd(b, a % b);
+    }
+
+    // Method that computes GCD of this object's numerator and denominator
+    public int getGCD() {
+        return gcd(numerator, denominator);
+    }
+
+    // Main driver method
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter positive integer as numerator: ");
+        int num = input.nextInt();
+
+        System.out.print("Enter positive integer as denominator: ");
+        int den = input.nextInt();
+
+        RationalNumber rn = new RationalNumber(num, den);
+
+        int result = rn.getGCD();
+
+        System.out.println("Greatest common denominator of " + num + "/" + den + " is " + result);
+
+        input.close();
+    }
+}
